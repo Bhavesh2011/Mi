@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Forever ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    overflow: hidden;
+    background: #171326;
+}
+
+/* PASSWORD SCREEN */
+
+#privacyScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background:
+        radial-gradient(circle at 50% 35%, #a95d72, transparent 40%),
+        linear-gradient(145deg, #21152e, #5c304b, #1c1930);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.lock-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: heartbeat 1.8s infinite;
+}
+
+#privacyScreen h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    margin-bottom: 15px;
+}
+
+#privacyScreen p {
+    color: #f5d9df;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+#secretCode {
+    width: min(280px, 85vw);
+    padding: 15px;
+    border: 1px solid #eac1ce;
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    color: white;
+    outline: none;
+    text-align: center;
+    font-size: 17px;
+}
+
+#secretCode::placeholder {
+    color: #e8cbd4;
+}
+
+#unlockBtn {
+    margin-top: 18px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #f7c982;
+    color: #42243b;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+#unlockBtn:hover {
+    transform: scale(1.06);
+    background: #ffe1aa;
+}
+
+#errorMessage {
+    color: #ffb6c1;
+    margin-top: 15px;
+    min-height: 20px;
+}
+
+/* MAIN SCENE */
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(
+        to bottom,
+        #241b49 0%,
+        #78456b 25%,
+        #d87575 48%,
+        #f3a16d 70%,
+        #f7c28a 100%
+    );
+}
+
+/* SUNSET */
+
+.sun-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255, 195, 112, .13);
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: blur(35px);
+}
+
+.sun {
+    position: absolute;
+    width: 170px;
+    height: 170px;
+    background: radial-gradient(circle at 35% 30%, #fff2b0, #ffcf76 65%, #f89a65);
+    border-radius: 50%;
+    left: 50%;
+    top: 24%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 90px 35px rgba(255, 184, 104, .35);
+    animation: sunGlow 5s infinite alternate;
+}
+
+@keyframes sunGlow {
+    from { box-shadow: 0 0 60px 20px rgba(255,184,104,.3); }
+    to { box-shadow: 0 0 110px 45px rgba(255,184,104,.55); }
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+    width: 160px;
+    height: 35px;
+    background: rgba(255, 210, 200, .19);
+    border-radius: 50px;
+    filter: blur(3px);
+    animation: cloudMove linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 70px;
+    height: 60px;
+    top: -25px;
+    left: 25px;
+}
+
+.cloud::after {
+    width: 85px;
+    height: 55px;
+    top: -18px;
+    right: 15px;
+}
+
+.cloud1 { top: 16%; left: -200px; animation-duration: 55s; }
+.cloud2 { top: 34%; left: -200px; animation-duration: 75s; animation-delay: -25s; }
+.cloud3 { top: 10%; left: -200px; animation-duration: 90s; animation-delay: -40s; }
+
+@keyframes cloudMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(130vw); }
+}
+
+/* STARS */
+
+#stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .15; transform: scale(.7); }
+    to { opacity: .9; transform: scale(1.5); }
+}
+
+/* OCEAN */
+
+.ocean {
+    position: absolute;
+    top: 58%;
+    width: 100%;
+    height: 27%;
+    background: linear-gradient(
+        to bottom,
+        #bd6876,
+        #684c76 45%,
+        #283b60
+    );
+    overflow: hidden;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 45px;
+    left: -50%;
+    border-top: 2px solid rgba(255, 220, 187, .4);
+    border-radius: 50%;
+    animation: waves 8s linear infinite;
+}
+
+.wave:nth-child(2) {
+    top: 40px;
+    animation-duration: 11s;
+    opacity: .5;
+}
+
+.wave:nth-child(3) {
+    top: 90px;
+    animation-duration: 13s;
+    opacity: .35;
+}
+
+@keyframes waves {
+    from { transform: translateX(0) rotate(0deg); }
+    to { transform: translateX(80px) rotate(2deg); }
+}
+
+.reflection {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 220, 148, .65),
+        rgba(255, 185, 125, .1),
+        transparent
+    );
+    filter: blur(13px);
+    animation: reflection 3s infinite alternate;
+}
+
+@keyframes reflection {
+    from { opacity: .35; width: 80px; }
+    to { opacity: .8; width: 145px; }
+}
+
+/* BEACH */
+
+.sand {
+    position: absolute;
+    bottom: 0;
+    height: 27%;
+    width: 100%;
+    background: linear-gradient(
+        to bottom,
+        #e8aa7b,
+        #c98569,
+        #8b5c60
+    );
+    border-radius: 50% 50% 0 0 / 7% 7% 0 0;
+}
+
+.sand::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    width: 100%;
+    height: 30px;
+    background: rgba(255, 225, 190, .18);
+    filter: blur(12px);
+}
+
+/* WALKING COUPLE */
+
+.couple {
+    position: absolute;
+    z-index: 5;
+    bottom: 17%;
+    left: 12%;
+    display: flex;
+    align-items: flex-end;
+    gap: 0;
+    transform-origin: bottom center;
+    transition: opacity 2s;
+}
+
+.person {
+    position: relative;
+    width: 48px;
+    height: 130px;
+    animation: bodyWalk .65s infinite alternate ease-in-out;
+}
+
+.person.girl {
+    animation-delay: -.3s;
+}
+
+.head {
+    position: absolute;
+    width: 27px;
+    height: 29px;
+    border-radius: 50%;
+    background: #241b27;
+    top: 0;
+    left: 10px;
+}
+
+.girl .head::after {
+    content: "";
+    position: absolute;
+    width: 35px;
+    height: 43px;
+    border-radius: 50%;
+    background: #241b27;
+    top: 3px;
+    left: -4px;
+    z-index: -1;
+}
+
+.body {
+    position: absolute;
+    width: 35px;
+    height: 65px;
+    top: 28px;
+    left: 7px;
+    background: #22202b;
+    border-radius: 12px 12px 5px 5px;
+}
+
+.girl .body {
+    height: 62px;
+    width: 42px;
+    left: 3px;
+    border-radius: 14px 14px 25px 25px;
+}
+
+.arm {
+    position: absolute;
+    height: 48px;
+    width: 10px;
+    top: 34px;
+    background: #241b27;
+    border-radius: 10px;
+    transform-origin: top;
+}
+
+.arm.left {
+    left: 2px;
+    transform: rotate(18deg);
+}
+
+.arm.right {
+    right: 2px;
+    transform: rotate(-15deg);
+}
+
+.leg {
+    position: absolute;
+    top: 85px;
+    left: 12px;
+    height: 42px;
+    width: 11px;
+    background: #211c29;
+    border-radius: 10px;
+    transform-origin: top;
+    animation: legWalk .65s infinite alternate ease-in-out;
+}
+
+.leg.second {
+    left: 27px;
+    animation-delay: -.65s;
+}
+
+.girl .leg {
+    top: 82px;
+}
+
+@keyframes bodyWalk {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+}
+
+@keyframes legWalk {
+    from { transform: rotate(20deg); }
+    to { transform: rotate(-20deg); }
+}
+
+/* JOINED HANDS */
+
+.joined-hand {
+    position: absolute;
+    width: 22px;
+    height: 8px;
+    background: #241b27;
+    right: -12px;
+    top: 53px;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+/* DOOR */
+
+.door-area {
+    position: absolute;
+    z-index: 4;
+    right: 12%;
+    bottom: 17%;
+    width: 190px;
+    height: 290px;
+    perspective: 1000px;
+}
+
+.door-frame {
+    position: absolute;
+    inset: 0;
+    background: #33202b;
+    border: 10px solid #51303a;
+    border-bottom: 0;
+    border-radius: 100px 100px 0 0;
+    box-shadow: 0 0 25px rgba(30, 10, 20, .5);
+}
+
+.door-light {
+    position: absolute;
+    inset: 8px;
+    border-radius: 90px 90px 0 0;
+    background: radial-gradient(
+        circle,
+        #fff3bd,
+        #ffc17b 40%,
+        #d16c68 100%
+    );
+    opacity: .3;
+    transition: opacity 2s;
+}
+
+.door {
+    position: absolute;
+    inset: 8px;
+    transform-origin: left center;
+    background: linear-gradient(
+        90deg,
+        #75422f,
+        #a56643,
+        #63372f
+    );
+    border: 5px solid #47272b;
+    border-radius: 90px 90px 0 0;
+    transition: transform 2.5s ease-in-out;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backface-visibility: hidden;
+}
+
+.door.open {
+    transform: rotateY(-105deg);
+}
+
+.door-sign {
+    position: absolute;
+    width: 145px;
+    padding: 13px 8px;
+    top: 30%;
+    text-align: center;
+    color: #ffe7ad;
+    border: 1px solid #d6a36c;
+    background: rgba(44, 22, 26, .75);
+    line-height: 1.5;
+    font-size: 17px;
+    border-radius: 8px;
+    z-index: 3;
+    transition: opacity 1s;
+}
+
+.door-knob {
+    position: absolute;
+    right: 12px;
+    top: 55%;
+    width: 12px;
+    height: 12px;
+    background: #f8d28b;
+    border-radius: 50%;
+}
+
+/* BUTTON */
+
+#openBtn {
+    position: absolute;
+    z-index: 8;
+    bottom: 7%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 28px;
+    border: 1px solid #ffe2b3;
+    border-radius: 30px;
+    background: rgba(50, 27, 44, .8);
+    color: #ffe9bd;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 210, 150, .3);
+    transition: .3s;
+}
+
+#openBtn:hover {
+    background: #f2bd7d;
+    color: #392435;
+    transform: translateX(-50%) scale(1.05);
+}
+
+/* WALKING TO DOOR */
+
+.scene.entering .couple {
+    animation: enterDoor 3.8s forwards ease-in;
+}
+
+.scene.entering .person {
+    animation-play-state: running;
+}
+
+@keyframes enterDoor {
+    0% {
+        left: 12%;
+        bottom: 17%;
+        transform: scale(1);
+        opacity: 1;
+    }
+    65% {
+        left: 42%;
+        bottom: 17%;
+        transform: scale(.85);
+        opacity: 1;
+    }
+    100% {
+        left: 49%;
+        bottom: 17%;
+        transform: scale(.65);
+        opacity: 0;
+    }
+}
+
+/* LETTER SCREEN */
+
+#letterScreen {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    background: rgba(24, 15, 30, .94);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.letter {
+    width: min(560px, 95vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: linear-gradient(145deg, #fff0d8, #f4d6c0);
+    color: #573a42;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 0 60px rgba(255, 190, 130, .35);
+    animation: letterAppear 1s ease;
+    line-height: 1.8;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter h1 {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+    color: #9b4d5a;
+}
+
+.letter p {
+    margin-bottom: 14px;
+    font-size: 16px;
+}
+
+.signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+#closeLetter {
+    display: block;
+    margin: 22px auto 0;
+    border: none;
+    border-radius: 20px;
+    padding: 11px 25px;
+    background: #a95c68;
+    color: white;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .sun {
+        width: 125px;
+        height: 125px;
+        top: 26%;
+    }
+
+    .door-area {
+        right: 5%;
+        width: 135px;
+        height: 220px;
+        bottom: 19%;
+    }
+
+    .door-sign {
+        width: 105px;
+        font-size: 12px;
+        padding: 8px 4px;
+    }
+
+    .couple {
+        left: 5%;
+        transform: scale(.8);
+        transform-origin: bottom left;
+    }
+
+    @keyframes enterDoor {
+        0% {
+            left: 5%;
+            bottom: 19%;
+            transform: scale(.8);
+            opacity: 1;
+        }
+        65% {
+            left: 45%;
+            bottom: 19%;
+            transform: scale(.65);
+            opacity: 1;
+        }
+        100% {
+            left: 65%;
+            bottom: 19%;
+            transform: scale(.4);
+            opacity: 0;
+        }
+    }
+
+    .letter {
+        padding: 23px;
+    }
+
+    .letter h1 {
+        font-size: 24px;
+    }
+
+    .letter p {
+        font-size: 14px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+
+<div id="privacyScreen">
+    <div class="lock-icon">🔐</div>
+
+    <h1>A Little Surprise for You ❤️</h1>
+
+    <p>
+        Someone has prepared something special for you.
+        <br>
+        Enter our secret code to unlock it.
+    </p>
+
+    <input
+        type="password"
+        id="secretCode"
+        placeholder="Our secret password..."
+        autocomplete="off"
+    >
+
+    <button id="unlockBtn" onclick="unlockSurprise()">
+        Unlock My Surprise ❤️
+    </button>
+
+    <div id="errorMessage"></div>
+</div>
+
+<!-- MAIN BEACH SCENE -->
+
+<div class="scene" id="scene">
+
+    <div class="sun-glow"></div>
+    <div class="sun"></div>
+
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div id="stars"></div>
+
+    <div class="ocean">
+        <div class="reflection"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <div class="sand"></div>
+
+    <!-- COUPLE -->
+
+    <div class="couple" id="couple">
+
+        <div class="person boy">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="leg"></div>
+            <div class="leg second"></div>
+        </div>
+
+        <div class="joined-hand"></div>
+
+        <div class="person girl">
+            <div class="head"></div>
+            <div class="body"></div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="leg"></div>
+            <div class="leg second"></div>
+        </div>
+
+    </div>
+
+    <!-- MAGICAL DOOR -->
+
+    <div class="door-area">
+
+        <div class="door-frame">
+            <div class="door-light"></div>
+
+            <div class="door" id="door">
+
+                <div class="door-sign" id="doorSign">
+                    Happy New Year
+                    <br>
+                    My Love ❤️
+                    <br>
+                    2027
+                </div>
+
+                <div class="door-knob"></div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <button id="openBtn" onclick="openDoor()">
+        Let's Enter Our New Year ❤️
+    </button>
+
+</div>
+
+<!-- LOVE LETTER -->
+
+<div id="letterScreen">
+
+    <div class="letter">
+
+        <h1>Happy New Year, My Love ❤️</h1>
+
+        <p>
+            My Love,
+        </p>
+
+        <p>
+            As we step into another year, I just want you to
+            know how special you are to me. You make my ordinary
+            days feel beautiful, and your presence brings a
+            happiness that words can never fully explain.
+        </p>
+
+        <p>
+            I don't know what this new year has planned for us,
+            but I know one thing: I want to keep making memories
+            with you, laughing with you, supporting you, and
+            walking beside you through every little moment.
+        </p>
+
+        <p>
+            I hope this year brings you endless smiles,
+            beautiful opportunities, peace, success, and
+            everything your heart wishes for.
+        </p>
+
+        <p>
+            No matter how many sunsets pass or how many new
+            years arrive, I hope we keep choosing each other.
+        </p>
+
+        <p>
+            Thank you for being my favourite part of life.
+            Here's to more adventures, silly moments,
+            unforgettable memories, and a beautiful future
+            together.
+        </p>
+
+        <p class="signature">
+            Forever yours ❤️
+            <br>
+            Bhavesh
+        </p>
+
+        <button id="closeLetter" onclick="closeLetter()">
+            Close with Love ❤️
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PASSWORD SETTINGS */
+
+// Change this to your own secret password.
+const correctCode = "LOVE2027";
+
+function unlockSurprise() {
+
+    const enteredCode =
+        document.getElementById("secretCode").value;
+
+    if (enteredCode === correctCode) {
+
+        document.getElementById("privacyScreen").style.display = "none";
+
+    } else {
+
+        document.getElementById("errorMessage").textContent =
+            "Oops! That's not our secret code. Try again ❤️";
+
+    }
+
+}
+
+// Allow Enter key to unlock.
+document.getElementById("secretCode").addEventListener(
+    "keydown",
+    function(event) {
+        if (event.key === "Enter") {
+            unlockSurprise();
+        }
+    }
+);
+
+/* CREATE STARS */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 75; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 55 + "%";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+/* OPEN THE DOOR AND ENTER */
+
+let opened = false;
+
+function openDoor() {
+
+    if (opened) return;
+
+    opened = true;
+
+    const scene = document.getElementById("scene");
+    const door = document.getElementById("door");
+    const doorSign = document.getElementById("doorSign");
+    const doorLight = document.querySelector(".door-light");
+    const button = document.getElementById("openBtn");
+
+    button.style.display = "none";
+
+    // Couple starts walking towards the door.
+    scene.classList.add("entering");
+
+    // Door starts glowing and opening.
+    setTimeout(function() {
+
+        doorLight.style.opacity = "1";
+        door.classList.add("open");
+        doorSign.style.opacity = "0";
+
+    }, 2200);
+
+    // Reveal the love letter.
+    setTimeout(function() {
+
+        document.getElementById("letterScreen").style.display = "flex";
+
+    }, 4700);
+
+}
+
+/* CLOSE LETTER */
+
+function closeLetter() {
+
+    document.getElementById("letterScreen").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
